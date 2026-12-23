@@ -1,4 +1,4 @@
-/* Times Tables FC player cards: 42 sports players (a Rookie and a Star for each sport) and 12 times-table Legends.
+/* Times Tables FC player cards: 48 sports players (a Rookie and a Star for each sport) and 12 times-table Legends.
    All characters are made up. ES5 only (old iPad). Exposes window.TTC. */
 (function(){
 var SKIN=['#f8d5b8','#f1c27d','#d9a066','#a86b3c','#6b4226'];
@@ -8,7 +8,8 @@ var SPC={football:['Football','#2e9d4a','#1b5e20'],cricket:['Cricket','#5aa0d8',
  hockey:['Hockey','#3d6fa8','#1d3b63'],golf:['Golf','#5cae4c','#2d6b25'],tabletennis:['Table tennis','#3ee6ff','#0b1730'],badminton:['Badminton','#2f5f9e','#17325a'],
  bowling:['Bowling','#7e57c2','#3e2a74'],amfootball:['Am. football','#d84315','#6d1f05'],skate:['Skateboarding','#ff7043','#5d1e8c'],slalom:['Slalom','#4fc3f7','#1d5c8a'],
  curling:['Curling','#4f86c1','#22364d'],skijump:['Ski jump','#9c27b0','#4a148c'],bobsleigh:['Bobsleigh','#7fa7c9','#2d4a6c'],javelin:['Javelin','#00897b','#004d40'],
- highjump:['High jump','#e53935','#7f0000'],f1:['F1','#e10600','#15151e'],sprint:['Sprint','#ef6c00','#7a2e00'],hurdles:['Hurdles','#2a7a69','#123d34'],swimming:['Swimming','#039be5','#01579b']};
+ highjump:['High jump','#e53935','#7f0000'],f1:['F1','#e10600','#15151e'],sprint:['Sprint','#ef6c00','#7a2e00'],hurdles:['Hurdles','#2a7a69','#123d34'],swimming:['Swimming','#039be5','#01579b'],
+ hoops:['Basketball','#f57c00','#7f2d00'],longjump:['Long jump','#c0a04a','#5d4513'],diving:['Diving','#26c6da','#00606b']};
 /* [id, sport, first name, nickname, surname, rarity 1 Rookie / 2 Star, personality, speciality 1, speciality 2, look "skin hair style hat", shirt] */
 var D=[
 ['fb1','football','Sam','Rocket','Okafor',1,'Always smiling, even in the rain.','Top-corner shots','Never gives up','3 0 buzz -','#e53935'],
@@ -52,7 +53,13 @@ var D=[
 ['hu1','hurdles','Finn','Hop','O\'Brien',1,'Never trips twice.','Clean jumps','Keeping the rhythm','0 4 spiky -','#ff8a65'],
 ['hu2','hurdles','Layla','Leap','Hassan',2,'Graceful and fast.','Smooth hurdles','Strong finishes','2 0 bun -','#7e57c2'],
 ['sw1','swimming','Noah','Splash','Evans',1,'Happiest in the water.','Big kicks','Tumble turns','1 2 short swim','#1e88e5'],
-['sw2','swimming','Maya','Dolphin','Silva',2,'Calm and super quick.','Butterfly','Racing dives','3 0 long swim','#e53935']];
+['sw2','swimming','Maya','Dolphin','Silva',2,'Calm and super quick.','Butterfly','Racing dives','3 0 long swim','#e53935'],
+['bk1','hoops','Tyrell','Bounce','Greene',1,'Always bouncing something.','Dribbling','Free throws','4 5 buzz band','#f57c00'],
+['bk2','hoops','Nia','Skyhook','Coleman',2,'Sees the pass before anyone else.','Three-pointers','Slam dunks','3 5 afro -','#7e57c2'],
+['lj1','longjump','Owen','Leapfrog','Pritchard',1,'Loves sandpits. Always has.','Fast run-ups','Big landings','0 2 spiky -','#43a047'],
+['lj2','longjump','Zuri','Kangaroo','Kamau',2,'Quiet, then WHOOSH!','8-metre jumps','Hitting the board','4 5 bun -','#fdd835'],
+['dv1','diving','Alfie','Cannonball','Shaw',1,'Loves a splash a bit too much.','Pike dives','Being brave','0 4 short swim','#e53935'],
+['dv2','diving','Lin','Ripple','Zhao',2,'Calm at the very top.','Triple somersaults','Tiny splashes','1 5 bun swim','#00897b']];
 /* Legends: one for each times table, won by reaching level 5 (Tricky) on that table */
 var LG=[
 [1,'Captain','One','Any number times 1 stays the same.','2 1 short cap'],
@@ -67,7 +74,7 @@ var LG=[
 [10,'Ten-Toes','Tariq','Times 10: every digit moves up a place.','3 5 buzz -'],
 [11,'Eleven','Eli','11 times 4 is 44. Up to 9, the digit repeats!','0 2 curly -'],
 [12,'Dozen','Daisy','Times 12 is times 10 plus times 2.','2 3 long -']];
-var ORDER=['football','cricket','tennis','archery','hockey','golf','tabletennis','badminton','bowling','amfootball','skate','slalom','curling','skijump','bobsleigh','javelin','highjump','f1','sprint','hurdles','swimming'];
+var ORDER=['football','cricket','tennis','archery','hockey','golf','tabletennis','badminton','bowling','amfootball','skate','slalom','curling','skijump','bobsleigh','javelin','highjump','f1','sprint','hurdles','swimming','hoops','longjump','diving'];
 var C={},LIST=[];
 D.forEach(function(d){var sp=SPC[d[1]],c={id:d[0],sp:d[1],spn:sp[0],first:d[2],nick:d[3],last:d[4],r:d[5],pers:d[6],spec:[d[7],d[8]],look:d[9],shirt:d[10],col:sp[1],col2:sp[2]};
  c.name=c.first+' "'+c.nick+'" '+c.last;var sn=d[1]==='amfootball'?'American football':sp[0].toLowerCase(),race=d[1]==='f1'||d[1]==='sprint'||d[1]==='hurdles'||d[1]==='swimming';
@@ -128,6 +135,9 @@ function prop(sp){var o='<g transform="translate(130 140)"><circle r="20" fill="
   sprint:'<path d="M-12 8 Q-4 8 0 0 L10 -8" fill="none" stroke="#17301f" stroke-width="3"/><path d="M-6 -6 L4 -6 M-10 0 L-2 0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>',
   hurdles:'<path d="M-10 12 V-4 M10 12 V-4" stroke="#17301f" stroke-width="3"/><rect x="-12" y="-8" width="24" height="6" fill="#fff" stroke="#17301f" stroke-width="2"/>',
   swimming:'<path d="M-14 2 Q-7 -4 0 2 Q7 8 14 2 M-14 9 Q-7 3 0 9 Q7 15 14 9" fill="none" stroke="#039be5" stroke-width="3"/><circle cx="-2" cy="-8" r="4" fill="#ffd23f" stroke="#17301f" stroke-width="1.5"/>',
+  hoops:'<circle r="12" fill="#f2803a" stroke="#17301f" stroke-width="2"/><path d="M-12 0 H12 M0 -12 V12 M-8 -9 Q-1 0 -8 9 M8 -9 Q1 0 8 9" fill="none" stroke="#17301f" stroke-width="1.6"/>',
+  longjump:'<path d="M-14 10 H14" stroke="#e0bf79" stroke-width="6"/><path d="M-12 2 Q0 -16 11 1" fill="none" stroke="#17301f" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M5 0 L12 4 L13 -5" fill="none" stroke="#e53935" stroke-width="3" stroke-linecap="round"/>',
+  diving:'<path d="M-14 -8 H-3" stroke="#17301f" stroke-width="4"/><path d="M0 -10 Q8 -10 7 2" fill="none" stroke="#e53935" stroke-width="3" stroke-linecap="round"/><path d="M-14 9 Q-7 3 0 9 Q7 15 14 9" fill="none" stroke="#039be5" stroke-width="3"/>',
   legend:'<path d="M0 -12 L3.5 -4 L12 -4 L5 2 L8 11 L0 5 L-8 11 L-5 2 L-12 -4 L-3.5 -4 Z" fill="#ffd23f" stroke="#17301f" stroke-width="2"/>'};
  return o+(p[sp]||'')+'</g>';}
 /* the card picture: a 160 x 170 portrait */

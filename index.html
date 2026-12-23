@@ -106,6 +106,7 @@ p{margin:6px 0}
 .stage svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25);background:#17301f}
 @media(min-width:700px) and (orientation:landscape){.play .stage{float:left;width:56%}.pq{float:left;clear:left;width:56%}.pr{margin-left:58%}.play.tall .stage svg{width:62%;margin:0 auto}}
 @media(min-width:600px) and (orientation:portrait){.play .stage{max-width:60vh}.pq{float:left;width:52%}.pr{margin-left:55%}.pq .qt{font-size:50px}}
+@media(min-width:700px) and (orientation:landscape) and (max-height:740px){.play .stage{margin-bottom:8px}.play .qcard{padding:8px 12px;margin-bottom:8px}.play .pow{margin-top:4px}.play .qtools{margin-top:3px}.play .qtools button{padding:6px 14px}.play .fb{min-height:46px}}
 .sgrid{overflow:hidden;margin:0 -5px}
 .sb{float:left;width:calc(33.33% - 10px);margin:0 5px 10px;padding:12px 4px;font-size:18px;height:68px;overflow:hidden;font-weight:600;background:#e8f5e9;box-shadow:0 4px 0 #b7d8bb;line-height:1.15}
 .sb small{display:block;font-size:14px;font-weight:500;color:#4a6b55;margin-top:4px}
@@ -139,6 +140,9 @@ p{margin:6px 0}
 .gap.fill{border-style:solid;border-color:#2e7d32;background:#c8f7cc;color:#1b5e20}
 .gap{display:inline-block;min-width:1.3em;padding:0 .15em;border:4px dashed #1e88e5;border-radius:14px;color:#1e88e5;line-height:1.05}
 .qlabel{font-size:16px;color:#5b6b60;margin-bottom:2px}
+.pow{overflow:hidden;max-width:380px;margin:8px auto 0}
+.pow i{float:left;width:25%;box-sizing:border-box;border:2px solid #fff;border-radius:9px;background:#e3e8e4;color:#5b6b60;font-style:normal;font-size:14px;font-weight:600;line-height:24px;height:28px;overflow:hidden;white-space:nowrap}
+.pow .lit{background:#ffe59a}.pow .now{background:#17301f;color:#ffd23f}
 .qtools{display:flex;justify-content:center;margin-top:6px}
 .qtools button{margin:0 6px;padding:8px 14px;font-size:16px;font-weight:500;background:#e8f5e9}
 .fb{min-height:54px;text-align:center;color:#fff;font-size:22px;font-weight:500}
@@ -275,20 +279,20 @@ var PRAISE2=['Brilliant!','Superb!','Yes!','Get in!','Spot on!','Champion!','Nai
 var COLS=[['Red','#e53935'],['Blue','#1e5bd8'],['Sky blue','#64b5f6'],['Yellow','#fdd835'],['Green','#2e9e44'],['Orange','#fb8c00'],['Purple','#7e57c2'],['Claret','#7b1f3a'],['Pink','#f06292'],['Navy','#1a237e'],['Black','#222222'],['White','#ffffff']];
 function colOpts(free,cost){return COLS.map(function(c){return {v:c[1],n:c[0],c:free.indexOf(c[0])>-1?0:cost};});}
 var SHOP=[
- {k:'shirt',n:'Shirt',o:colOpts(['Red','Blue','Sky blue','Yellow'],10)},
- {k:'pat',n:'Pattern',o:[{v:'plain',n:'Plain',c:0},{v:'stripes',n:'Stripes',c:20},{v:'hoops',n:'Hoops',c:20},{v:'halves',n:'Halves',c:30},{v:'sash',n:'Sash',c:30},{v:'checks',n:'Checks',c:40}]},
- {k:'shirt2',n:'Pattern and trim colour',o:colOpts(['White','Black'],10)},
- {k:'shorts',n:'Shorts',o:colOpts(['White','Black','Navy'],5)},
- {k:'socks',n:'Socks',o:colOpts(['White','Black','Red'],5)},
- {k:'boots',n:'Boots',o:[{v:'#222222',n:'Black',c:0},{v:'#ffffff',n:'White',c:10},{v:'#1e88e5',n:'Blue',c:15},{v:'#ff6d00',n:'Orange',c:15},{v:'#ec407a',n:'Pink',c:15},{v:'#aeea00',n:'Lime',c:15},{v:'#ffc107',n:'Gold',c:150}]},
- {k:'ball',n:'Match ball',o:[{v:'classic',n:'Classic',c:0},{v:'winter',n:'Winter',c:20},{v:'blue',n:'Blue star',c:25},{v:'gold',n:'Golden',c:150}]}
+ {k:'shirt',n:'Shirt',o:colOpts(['Red','Blue','Sky blue','Yellow'],40)},
+ {k:'pat',n:'Pattern',o:[{v:'plain',n:'Plain',c:0},{v:'stripes',n:'Stripes',c:60},{v:'hoops',n:'Hoops',c:60},{v:'halves',n:'Halves',c:80},{v:'sash',n:'Sash',c:80},{v:'checks',n:'Checks',c:120}]},
+ {k:'shirt2',n:'Pattern and trim colour',o:colOpts(['White','Black'],25)},
+ {k:'shorts',n:'Shorts',o:colOpts(['White','Black','Navy'],20)},
+ {k:'socks',n:'Socks',o:colOpts(['White','Black','Red'],20)},
+ {k:'boots',n:'Boots',o:[{v:'#222222',n:'Black',c:0},{v:'#ffffff',n:'White',c:60},{v:'#1e88e5',n:'Blue',c:70},{v:'#ff6d00',n:'Orange',c:70},{v:'#ec407a',n:'Pink',c:70},{v:'#aeea00',n:'Lime',c:70},{v:'#ffc107',n:'Gold',c:500}]},
+ {k:'ball',n:'Match ball',o:[{v:'classic',n:'Classic',c:0},{v:'winter',n:'Winter',c:60},{v:'blue',n:'Blue star',c:80},{v:'gold',n:'Golden',c:500}]}
 ];
 var SKINS=['#f8d5b8','#f1c27d','#d9a066','#a86b3c','#6b4226'];
 var HAIRS=['#2b1a10','#5a3a1a','#a0612a','#e0b562','#c0392b','#111111'];
 
 /* ---------- state ---------- */
 var S;
-function blank(){return {v:1,name:DEF_NAME,set:{max:12,sound:true,speak:false,story:true},sess:{},stars:0,tables:{},facts:{},days:{},ch:[],pb:{},badges:{},owned:{},cards:{},full:{},hi:{},speed:'mix',
+function blank(){return {v:1,name:DEF_NAME,set:{max:12,sound:true,speak:false,story:true,pow:true},sess:{},stars:0,tables:{},facts:{},days:{},ch:[],pb:{},badges:{},owned:{},cards:{},full:{},hi:{},speed:'mix',
  sport:'mix',
  kit:{shirt:'#e53935',shirt2:'#ffffff',pat:'plain',shorts:'#ffffff',socks:'#e53935',boots:'#222222',ball:'classic',skin:'#f1c27d',hair:'#5a3a1a',num:7},
  tot:{q:0,c:0,rounds:0,perfect:0,learn:0,lvups:0,pbs:0,bestRun:0,bestStreak:0,story:0,sess:0},
@@ -403,8 +407,16 @@ function gamePause(c){var inf=c&&c.sport&&TTS.info(c.sport);if(!inf||!inf.game)r
 function gameRound(c){var inf=c&&c.mode==='prac'&&c.sport&&TTS.info(c.sport);return !!(inf&&inf.game);}
 function gameDone(c){if(c.res.length>=40)return true;if(c.res.length<6)return false;var g=TTS.game(c.sport,c.shots||[]);return !!(g&&g.over);}
 /* how quick an answer was: 4 quick, 3, 2, 1 slow, 0 wrong */
-function speedOf(c,q,ok){if(!ok)return 0;var t=Date.now()-(c.qT||Date.now()),lim=(q.fmt==='ch'?4000:6000)+(q.kind==='story'?5000:0)+(q.kind==='seq'?1000:0)+(S.set.speak?1500:0);
- if(c.mode==='ch')lim*=0.6;var s=t<lim?4:t<2*lim?3:t<3.3*lim?2:1;return q.hinted?Math.min(s,1):s;}
+function limOf(c,q){var lim=(q.fmt==='ch'?4000:6000)+(q.kind==='story'?5000:0)+(q.kind==='seq'?1000:0)+(S.set.speak?1500:0);return c.mode==='ch'?lim*0.6:lim;}
+function speedOf(c,q,ok){if(!ok)return 0;var t=Date.now()-(c.qT||Date.now()),lim=limOf(c,q),s=t<lim?4:t<2*lim?3:t<3.3*lim?2:1;return q.hinted?Math.min(s,1):s;}
+/* the same thing as a smooth 0 (slow) to 1 (quick), for jumps and throws measured in metres */
+function quickOf(c,q,ok){if(!ok)return 0;var lim=limOf(c,q),t=Date.now()-(c.qT||Date.now()),f=Math.max(0,Math.min(1,1-(t-0.35*lim)/(2.95*lim)));return Math.round((q.hinted?Math.min(f,0.1):f)*1000)/1000;}
+/* power bar: what a right answer is worth now, in sports where a quicker answer scores more */
+function powOn(c){var inf=c&&c.sport&&TTS.info(c.sport);return S.set.pow&&c.mode!=='ch'&&inf&&inf.pow?inf.pow:null;}
+function powBar(c,q){var e=$('pow'),p=powOn(c),i,h='';if(!e)return;if(!p){e.style.display='none';return;}e.style.display='';
+ for(i=0;i<4;i++)h+='<i class="w'+(i+1)+'">'+p[i]+'</i>';e.innerHTML=h;var lim=limOf(c,q);powSet(q.hinted?1:4);
+ [[lim,3],[2*lim,2],[3.3*lim,1]].forEach(function(s){setTimeout(function(){if(cur===c&&c.q===q&&!c.lock&&!q.hinted)powSet(s[1]);},s[0]);});}
+function powSet(n){var e=$('pow'),k,i;if(!e)return;k=e.getElementsByTagName('i');for(i=0;i<k.length;i++)k[i].className='w'+(i+1)+(i+1<=n?' lit':'')+(i+1===n?' now':'');}
 function gameCard(c){var inf=c&&c.sport&&TTS.info(c.sport);if(!inf||!inf.game||!c.shots)return '';return '<div class="gcard">'+TTS.card(c.sport,c.shots)+'</div>';}
 function chRival(T,j){return T*(1-0.2*j)-0.5;}
 function chPlace(c){var inf=c.sport&&TTS.info(c.sport);if(!inf||!inf.race)return 0;var pl=1;for(var j=0;j<inf.rivals;j++)if(chRival(c.target,j)>c.score)pl++;return pl;}
@@ -417,13 +429,15 @@ function shoot(ok,onResult){var c=cur;if(!c)return;function res(){if(cur===c&&on
  if(TTS.busy(SP_P)){if(c.mode==='ch')return;var sh=c.shots.pop(),rs=c.res.pop();TTS.cut(SP_P);redraw(c);c.shots.push(sh);c.res.push(rs);}
  TTS.play(c.sport,SP_P,ok,function(){if(cur!==c||view!=='play')return;var ki=TTS.info(c.sport);if(ki&&ki.keep)return;if(c.hold){c.stale=true;return;}redraw(c);},sceneState(c),res);}
 function sportsV(){var on=S.sport,h=topbar('Choose your sport')+'<div class="card">';
- if(on!=='mix'&&TTS.info(on))h+='<div class="stage" id="pstage">'+TTS.svg(on,SP_V,kitT())+'</div><div class="row2"><button class="go yel" data-a="trysport" data-v="1">Try a right answer</button><button class="go" data-a="trysport" data-v="0">Try a wrong answer</button></div>';
+ if(on!=='mix'&&TTS.info(on))h+='<div class="stage" id="pstage">'+TTS.svg(on,SP_V,kitT(),'',demoState(on))+'</div><div class="row2"><button class="go yel" data-a="trysport" data-v="1">Try a right answer</button><button class="go" data-a="trysport" data-v="0">Try a wrong answer</button></div>';
  else h+='<p style="font-size:20px">Mix it up gives you a different sport every round.</p>';
  h+='</div><div class="card"><h2>Pick a sport</h2><div class="sgrid"><button class="sb mix'+(on==='mix'?' on':'')+'" data-a="sport" data-v="mix">Mix it up<small>A new sport every round</small></button>';
  TTS.list.forEach(function(id){var o=TTS.info(id);h+='<button class="sb'+(on===id?' on':'')+'" data-a="sport" data-v="'+id+'">'+o.n+'<small>'+(STYN[o.st]||'')+'</small></button>';});
  return h+'</div></div>';}
-function trySport(ok){var id=S.sport;if(!TTS.info(id)||TTS.busy(SP_V))return;snd(ok?'goal':'miss');
- TTS.play(id,SP_V,ok,function(){if(view!=='sports'||S.sport!==id)return;var st=$('pstage');if(st){st.innerHTML=TTS.svg(id,SP_V,kitT());TTS.start(id,SP_V);}});}
+var demoG={id:'',o:[]};
+function demoState(id){if(demoG.id!==id)demoG={id:id,o:[]};var inf=TTS.info(id);return inf&&inf.game?{oks:demoG.o.slice()}:undefined;}
+function trySport(ok){var id=S.sport;if(!TTS.info(id)||TTS.busy(SP_V))return;snd(ok?'goal':'miss');demoState(id);var ds=1+rnd(4);demoG.o.push({ok:ok,s:ok?ds:0,f:ok?(ds-1+Math.random())/4:0});
+ TTS.play(id,SP_V,ok,function(){if(view!=='sports'||S.sport!==id)return;var st=$('pstage');if(st){st.innerHTML=TTS.svg(id,SP_V,kitT(),'',demoState(id));TTS.start(id,SP_V);}},demoState(id));}
 function missMsg(){return 'Not this time!';}
 function arr(rows,per,hide){var cw=17,w=per*cw+46,h=rows*cw+4,s='<svg class="arr" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+rows+' rows of '+per+'">';
  for(var r=0;r<rows;r++){var fill=r%2?'#1e88e5':'#e63946';for(var c=0;c<per;c++)s+='<circle cx="'+(c*cw+9)+'" cy="'+(r*cw+10)+'" r="6.5" fill="'+fill+'"/>';s+='<text x="'+(per*cw+6)+'" y="'+(r*cw+15)+'" font-size="14" font-weight="600" fill="'+(hide&&r===rows-1?'#e63946':'#17301f')+'" font-family="Fredoka,Arial,sans-serif">'+(hide&&r===rows-1?'?':(r+1)*per)+'</text>';}
@@ -645,7 +659,7 @@ function learnV(){var n=viewArg.n,k=viewArg.k,max=S.set.max,lad='';
 /* play */
 function playV(){var c=cur,inf=c.sport&&TTS.info(c.sport),title=c.mode==='sess'?'Today\'s session':c.mode==='ch'?(inf&&inf.speed?inf.head:'Beat the clock'):c.mode==='learn'?'Count along ×'+c.tables[0]:(inf?inf.head:'Play a game');
  return topbar(title,c.mode==='ch')+(c.mode==='ch'?'<div class="prog t" id="tbar"><i style="width:100%"></i></div>':c.mode==='sess'?'<div class="prog" id="tbar"><i style="width:0%"></i></div>':'<div class="pdots" id="pd"></div>')+
- '<div class="play" id="play">'+scene()+'<div class="pq"><div class="qcard"><div class="qlabel" id="ql"></div><div class="qt" id="qt"></div><div class="qtools" id="qtools"></div></div><div class="fb" id="fb"></div></div>'+
+ '<div class="play" id="play">'+scene()+'<div class="pq"><div class="qcard"><div class="qlabel" id="ql"></div><div class="qt" id="qt"></div><div class="pow" id="pow" style="display:none" aria-hidden="true"></div><div class="qtools" id="qtools"></div></div><div class="fb" id="fb"></div></div>'+
  '<div class="pr" id="ans"></div></div>';}
 function newRound(mode,tables,n,forceLv){cur={mode:mode,tables:tables,n:n,force:forceLv||0,i:0,res:[],queue:[],retries:0,run:0,lastKey:null,lastA:null,ups:[],downs:[],stars0:S.stars,misses:[],lock:false,sport:sportFor()};go('play');}
 function newChallenge(tables,dur,fmt){cur={mode:'ch',tables:tables,dur:dur,fmt:fmt,score:0,wrong:0,misses:[],run:0,lastKey:null,lastA:null,started:false,lock:false,stars0:S.stars,sport:speedFor()};var pb=S.pb[pbKey(tables,dur,fmt)];cur.target=pb!==undefined?Math.max(pb,4):Math.round(dur/6);go('play');}
@@ -681,14 +695,14 @@ function nextQ(first){var c=cur;if(!c)return;if(c.paused){c.pend=true;return;}c.
  else{c.typed='';var k='<div class="pad"><div class="disp" id="disp">&nbsp;</div><div class="keys">';[1,2,3,4,5,6,7,8,9].forEach(function(d){k+='<button data-a="key" data-v="'+d+'">'+d+'</button>';});
   k+='<button class="del" data-a="key" data-v="del">Delete</button><button data-a="key" data-v="0">0</button><button class="ok" data-a="key" data-v="go">Go</button></div></div>';$('ans').innerHTML=k;}
  if(window.pageYOffset>0)window.scrollTo(0,0);
- c.qT=Date.now();
+ c.qT=Date.now();powBar(c,q);
  if(S.set.speak||(q.kind==='story'&&S.set.sound))say(q.speak);}
 function pickA(c){var opts=c.tables.filter(function(t){return t!==c.lastA;});if(!opts.length)opts=c.tables;return opts[rnd(opts.length)];}
 function tick(){var c=cur;if(!c||c.mode!=='ch'||c.paused)return;var left=c.end-Date.now(),bar=$('tbar');
  if(bar){bar.firstChild.style.width=Math.max(0,left/(c.dur*10))+'%';bar.className='prog t'+(left<10000?' low':'');}
  if(left<=0){clearInterval(c.iv);c.iv=null;finishCh();}}
 function answer(val,btn){var c=cur;if(!c||c.lock)return;var q=c.q;if(!q)return;if(c.mode==='ch'&&!c.started)return;
- c.lock=true;var ok=+val===q.ans;markFact(q,ok);(c.shots||(c.shots=[])).push({ok:ok,s:speedOf(c,q,ok)});
+ c.lock=true;var ok=+val===q.ans;markFact(q,ok);(c.shots||(c.shots=[])).push({ok:ok,s:speedOf(c,q,ok),f:quickOf(c,q,ok)});
  if(c.mode==='ch'){
   if(ok){c.score++;S.stars++;}else{c.wrong++;c.misses.push(q.full);}
   showPick(q,val,btn,ok);shoot(ok);snd(ok?'goal':'miss');
@@ -824,7 +838,8 @@ function grownV(){var h=topbar('Grown-ups',true)+'<div class="card"><h2>Settings
  '<label for="gMax">Facts go up to</label><select id="gMax"><option value="10"'+(S.set.max===10?' selected':'')+'>× 10</option><option value="12"'+(S.set.max===12?' selected':'')+'>× 12</option></select>'+
  '<div class="tog"><span>Sounds</span><button data-a="tog" data-v="sound" class="'+(S.set.sound?'on':'')+'">'+(S.set.sound?'On':'Off')+'</button></div>'+
  '<div class="tog"><span>Story problems (from level 3)</span><button data-a="tog" data-v="story" class="'+(S.set.story?'on':'')+'">'+(S.set.story?'On':'Off')+'</button></div>'+
- '<div class="tog"><span>Read every question aloud</span><button data-a="tog" data-v="speak" class="'+(S.set.speak?'on':'')+'">'+(S.set.speak?'On':'Off')+'</button></div></div>';
+ '<div class="tog"><span>Read every question aloud</span><button data-a="tog" data-v="speak" class="'+(S.set.speak?'on':'')+'">'+(S.set.speak?'On':'Off')+'</button></div>'+
+ '<div class="tog"><span>Power bar (shows that quicker answers score more)</span><button data-a="tog" data-v="pow" class="'+(S.set.pow?'on':'')+'">'+(S.set.pow?'On':'Off')+'</button></div></div>';
  h+='<div class="card"><h2>Levels</h2><p class="muted">Levels move by themselves: 7 of the last 8 right moves a table up; 4 of the last 6 wrong moves it down. Set one here if it\'s pitched wrongly.</p><div class="lvsel">';
  for(var n=1;n<=12;n++){h+='<div><b>×'+n+'</b><select data-lv="'+n+'" aria-label="Level for '+n+' times table">';for(var i=1;i<=6;i++)h+='<option value="'+i+'"'+(tbl(n).lv===i?' selected':'')+'>'+i+'. '+LV[i].n+'</option>';h+='</select></div>';}
  h+='</div></div><div class="card"><h2>Backup</h2><p class="muted">Progress is saved in this browser on this iPad only. Copy this code somewhere safe now and then (a note or email to yourself). Paste it back below to restore, or to move to another device.</p>'+
@@ -869,7 +884,7 @@ function act(a,v,el){unlockAudio();
  if(a==='keep')return closeAsk(true);
  if(a==='allcards'){viewArg='all';return render();}
  if(a==='qsay'){if(cur&&cur.q)say(cur.q.speak);return;}
- if(a==='hint'){var q=cur&&cur.q;if(!q||q.hinted)return;q.hinted=true;addHelp(arr(q.b,q.a,true)+'<p>'+rowsText(q)+'. Count down the ends. What comes last?</p>');return;}
+ if(a==='hint'){var q=cur&&cur.q;if(!q||q.hinted)return;q.hinted=true;powSet(1);addHelp(arr(q.b,q.a,true)+'<p>'+rowsText(q)+'. Count down the ends. What comes last?</p>');return;}
  if(a==='again'){var c=cur;if(!c)return go('home');if(c.mode==='sess')return newSession();if(c.mode==='ch')return newChallenge(c.tables,c.dur,c.fmt);return newRound(c.mode,c.tables,c.n,c.force);}
  if(a==='buy')return buyKit(v,el);
  if(a==='kitme'){var p=v.split(':');S.kit[p[0]]=p[1];save();return render();}
